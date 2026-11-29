@@ -89,6 +89,18 @@ input::placeholder{color:#8A939C;font-weight:400}
 .tabs [role=tab][aria-selected=true]{color:var(--deep);font-weight:900;border-bottom-color:var(--deep)}
 .tabs .close{margin-left:auto}
 .passstep .body{padding-top:8px}
+/* you are in: Deep above, a lighter band to the edges with the hall and the picks */
+.inview .body{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:40px}
+.inview .big{font-size:clamp(44px,13vw,56px)}
+.inview .inl{margin-top:8px;font-size:20px;color:var(--haze)}
+.inview .when{margin-top:16px;font-size:16px;color:var(--haze)}
+.wallnote{flex:none;background:var(--haze);color:var(--night);padding:32px 24px 32px}
+.wallnote b{display:block;font-weight:900;font-size:22px;line-height:1.2;color:var(--deep)}
+.wallnote p{margin-top:8px;font-size:16px}
+.wallnote small{display:block;margin-top:24px;font-size:14px}
+.wallnote ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.wallnote li{display:flex;justify-content:space-between;gap:16px;font-size:16px}
+.wallnote li b{display:inline;font-size:18px}
 .after.one{margin-top:8px;font-size:13px;line-height:18px}
 .after{margin-top:16px;font-size:15px;color:var(--grey)}
 .after + .after{margin-top:4px;font-size:13px}
@@ -1383,6 +1395,9 @@ const T = {
   ready:'Your pass is ready', passName:'Name', date:'Date', hours:'Hours', group:'Group', picks:'Your picks', none:'Any you like',
   dateV:'Sat, May 16', hoursV:'10:00 am to 6:00 pm', hold:'Hold this code to the reader at the Hall A doors', passNo:'Pass',
   saved:'Saved on this phone.', concept:'Design concept. Not a real pass.', close:'Close', bright:'Turn your screen up to full brightness.',
+  checked:(tm,n)=>`Checked in at ${tm}, ${n} ${n===1?'person':'people'}`, wallT:'The digital wall is across the hall',
+  wallS:'Tap a screen at its rail, and that story fills the wall for 30 seconds.', yourPicks:'Your picks', startAny:'Start anywhere along the rail.',
+  from:i=>['1st','2nd','3rd','4th','5th','6th'][i]+' screen from the left',
   ohTab:'Open House', ndTab:'NOAA Day', ndTitle:'NOAA Day', ndPlace:'Aquarium of the Pacific, 100 Aquarium Way',
   ndDate:'Sun, May 17', ndHours:'9:00 am to 5:00 pm', guests:'Guests', entry:'Entry', entryV:'Front entrance', ticketNo:'Ticket',
   ndHold:'Hold this code to the reader at the Aquarium’s front entrance',
@@ -1402,6 +1417,9 @@ const T = {
   ready:'Tu pase está listo', passName:'Nombre', date:'Fecha', hours:'Horario', group:'Grupo', picks:'Tus elecciones', none:'Los que quieras',
   dateV:'Sáb, 16 de mayo', hoursV:'10:00 a. m. a 6:00 p. m.', hold:'Acerca este código al lector en las puertas del Hall A', passNo:'Pase',
   saved:'Guardado en este teléfono.', concept:'Concepto de diseño. No es un pase real.', close:'Cerrar', bright:'Sube el brillo de la pantalla al máximo.',
+  checked:(tm,n)=>`Registrado a las ${tm}, ${n} ${n===1?'persona':'personas'}`, wallT:'La pared digital está al otro lado de la sala',
+  wallS:'Toca una pantalla de la baranda y esa historia llena la pared durante 30 segundos.', yourPicks:'Tus elecciones', startAny:'Empieza en cualquier punto de la baranda.',
+  from:i=>`${i+1}.ª pantalla desde la izquierda`,
   ohTab:'Open House', ndTab:'Día de NOAA', ndTitle:'Día de NOAA', ndPlace:'Aquarium of the Pacific, 100 Aquarium Way',
   ndDate:'Dom, 17 de mayo', ndHours:'9:00 a. m. a 5:00 p. m.', guests:'Invitados', entry:'Entrada', entryV:'Entrada principal', ticketNo:'Boleto',
   ndHold:'Acerca este código al lector en la entrada principal del Aquarium',
@@ -1541,6 +1559,23 @@ function ticketScreen() {
     <div class="body">${nd ? dayBlock() : passBlock()}<p class="after">${L.bright}</p><p class="after">${L.concept}</p></div></section>`;
 }
 
+// what the pass turns to once the reader at the doors has read it (on this page: the link ending in #checked-in)
+function inScreen() {
+  const L = t();
+  const d = new Date(); let h = d.getHours(); const m = String(d.getMinutes()).padStart(2, '0');
+  const tm = S.lang === 'es' ? `${h}:${m}` : `${(h % 12) || 12}:${m}\u00a0${h < 12 ? 'am' : 'pm'}`;
+  const picks = S.picks.slice().sort((a, b) => a - b);
+  const rows = picks.length ? picks.map(i => `<li><b>${L.zones[i]}</b><span>${L.from(i)}</span></li>`).join('') : `<li><span>${L.startAny}</span></li>`;
+  return `<section class="screen dark inview">
+    <div class="head">${LOCK_W}</div>
+    <div class="body">
+      <div class="big">You are in</div><div class="es inl">Ya estás dentro</div>
+      <p class="when">${L.checked(tm, S.adults + S.children)}</p>
+    </div>
+    <div class="wallnote"><b>${L.wallT}</b><p>${L.wallS}</p><small>${L.yourPicks}</small><ul>${rows}</ul></div>
+    ${act(L.show, 5)}</section>`;
+}
+
 let timer = null, left = 20;
 function nextScreen() {
   const L = t();
@@ -1559,7 +1594,7 @@ const app = document.getElementById('app');
 function render() {
   clearInterval(timer); timer = null;
   if (S.step === 0 && KIOSK) S = blank();
-  app.innerHTML = [startScreen, whoScreen, seeScreen, passScreen, nextScreen, ticketScreen][S.step]();
+  app.innerHTML = [startScreen, whoScreen, seeScreen, passScreen, nextScreen, ticketScreen, inScreen][S.step]();
   document.documentElement.lang = S.step === 0 ? 'en' : S.lang;
   window.scrollTo(0, 0); const bd = app.querySelector('.body'); if (bd) bd.scrollTop = 0;
   if (S.step === 4 && KIOSK) {
@@ -1603,6 +1638,7 @@ const poke = () => { if (!KIOSK) return; clearTimeout(idle); idle = setTimeout((
 window.addEventListener('hashchange', () => location.reload());
 // a link that ends in #noaa-day opens the NOAA Day ticket (the welcome wallet's NOAA Day card can point here)
 if (location.hash === '#noaa-day') S = Object.assign(blank(), saved || {}, {step: 5, tk: 'nd'});
+if (location.hash === '#checked-in') S = Object.assign(blank(), saved || {}, {step: 6});
 render(); poke();
 }
 </script>
