@@ -20,7 +20,35 @@
     set(id, false);
     if (focus) from.focus();
   };
-  const show = (id, from) => { close(false); set(id, true); open = { id, from }; };
+  // An open card stays on the chapter's screen: it hangs below its label, or above it when there is more room there,
+  // and moves only as far as it must to stay clear of the chapter bar and the edges of the screen.
+  const wide = matchMedia('(min-width: 761px)');
+  const place = (card) => {
+    card.style.top = card.style.bottom = card.style.translate = '';
+    if (!wide.matches || card.hidden) return;
+    const sec = card.closest('.dsc'); const bar = document.querySelector('.cnav');
+    if (!sec) return;
+    const s = sec.getBoundingClientRect();
+    const lo = Math.max(bar ? bar.getBoundingClientRect().bottom : 0, s.top) + 16;
+    const hi = Math.min(innerHeight, s.bottom) - 16;
+    const over = (r) => Math.max(0, lo - r.top) + Math.max(0, r.bottom - hi);
+    let r = card.getBoundingClientRect();
+    if (over(r) > 0) {
+      const up = getComputedStyle(card).bottom !== 'auto' && getComputedStyle(card).top === 'auto';
+      if (up) { card.style.bottom = 'auto'; card.style.top = '30px'; } else { card.style.top = 'auto'; card.style.bottom = '30px'; }
+      const r2 = card.getBoundingClientRect();
+      if (over(r2) >= over(r)) { card.style.top = card.style.bottom = ''; } else r = r2;
+      r = card.getBoundingClientRect();
+    }
+    let dx = 0, dy = 0;
+    const right = document.documentElement.clientWidth - 16;
+    if (r.right > right) dx = right - r.right;
+    if (r.left + dx < 16) dx = 16 - r.left;
+    if (r.bottom > hi) dy = hi - r.bottom;
+    if (r.top + dy < lo) dy = lo - r.top;
+    if (dx || dy) card.style.translate = Math.round(dx) + 'px ' + Math.round(dy) + 'px';
+  };
+  const show = (id, from) => { close(false); set(id, true); open = { id, from }; place(cards.get(id).card); };
   cards.forEach(({ card, buttons }, id) => {
     buttons.forEach((b) => b.addEventListener('click', () => (open && open.id === id ? close(false) : show(id, b))));
     card.querySelector('.card-x').addEventListener('click', () => close(true));

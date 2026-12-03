@@ -255,3 +255,26 @@
 .card, .card-x:has(+ figure) { box-shadow: none; }
 @media (max-width: 760px) { .card, .co[data-card="l"] .card, .co.up .card { box-shadow: none; } }
 .ww3 { margin-top: var(--s-5); padding-top: 0; border-top: 0; }   /* space, not a rule, between the meaning and who issues it */
+
+/* Dec 2 crit: on a computer each chapter is exactly one screen under the chapter bar, so stepping through the
+   chapters shows one clean screen at a time and the next chapter never peeks in at the bottom.
+   The chapter number and title keep the same place at the top of every screen; the drawing stands on the
+   bottom edge, so its ground or sea meets the next chapter as before; any spare height opens between the two.
+   A chapter taller than the screen simply grows. Phones and tablets keep one continuous scroll. */
+@media (min-width: 1200px) {
+  .dsc { --screen: calc(100vh - var(--l-chapter-bar-height));
+    min-height: calc(var(--screen) + 1px);              /* + the 1 px each chapter overlaps the one above */
+    scroll-margin-top: calc(-1 * var(--s-4));            /* lands right under the bar, not 16 px below it */
+    scroll-snap-align: start; }
+  @supports (height: 100svh) { .dsc { --screen: calc(100svh - var(--l-chapter-bar-height)); } }
+  .export .dsc { --screen: calc(900px - var(--l-chapter-bar-height)); }   /* the PDFs are laid out as a 1440 x 900 screen */
+  .dsc-plate { align-self: end; }
+  html { scroll-snap-type: y proximity; }                /* a scroll that stops near a chapter settles on it */
+}
+/* short laptop screens (1366 x 768, 1280 x 720): a little less air above and under the title, so chapters 1 and 2
+   still fit one screen */
+@media (min-width: 1200px) and (max-height: 780px) {
+  .dsc, .dsc-4, .dsc-5, .dsc-6, .dsc-7 { padding-top: var(--s-6); }
+  .dsc .ch-top { margin-bottom: var(--s-1); }
+  .dsc-head h2 { margin-bottom: var(--s-5); font: 700 40px/44px var(--font-ui); }
+}
