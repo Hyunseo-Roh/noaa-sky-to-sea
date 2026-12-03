@@ -307,6 +307,10 @@ html.no-scroll { overflow: hidden; }
 
 
 html { scroll-padding-top: calc(var(--l-chapter-bar-height) + var(--s-4)); }
+/* That room under the bar also covers the bar itself, so a browser took the bar's own links for hidden under
+   it, and moving the focus onto one pulled the page up half a screen. Their box for scrolling sits that same
+   room lower, where the page counts it as in view. */
+.cnav a, .cnav button, .cnav summary { scroll-margin: calc(-1 * (var(--l-chapter-bar-height) + var(--s-4))) 0 calc(var(--l-chapter-bar-height) + var(--s-4)); }
 
 /* Text that folds away on phones (crit item 22). On wider screens the box takes no part in the layout and
    its text reads in place; on phones it closes behind a row with a plus, and the row opens it. Without

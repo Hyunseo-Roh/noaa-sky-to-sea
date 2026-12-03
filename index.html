@@ -443,6 +443,32 @@
   };
   addEventListener('scroll', update, {passive: true});
   update();
+
+  /* On a computer a chapter is one screen. When a wheel, trackpad or key scroll stops just short of the next
+     chapter, in the direction it was going, the page settles onto that chapter. It only ever moves on the way
+     the reader was already going, so a small scroll is never pulled back, and nothing moves for a scroll the
+     page made itself (a jump from the bar, a focused link) or when the reader asks for reduced motion. */
+  const desk = matchMedia('(min-width: 1200px)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const keys = ['PageDown', 'PageUp', ' ', 'ArrowDown', 'ArrowUp'];
+  let by = false, last = scrollY, dir = 0, idle;
+  const mark = () => { by = true; };
+  addEventListener('wheel', mark, {passive: true});
+  addEventListener('touchmove', mark, {passive: true});
+  addEventListener('keydown', (e) => { if (keys.includes(e.key) && !e.target.closest('input, textarea, select, [contenteditable]')) mark(); });
+  const settle = () => {
+    const was = by; by = false;
+    if (!was || !dir || !desk.matches || calm.matches) return;
+    const line = bar.getBoundingClientRect().bottom - 1;
+    const room = innerHeight - line;
+    const edges = secs.concat(document.querySelector('.closing')).filter(Boolean).map((s) => s.getBoundingClientRect().top - line);
+    const ahead = edges.filter((d) => dir > 0 ? d > 1 : d < -1).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
+    if (ahead !== undefined && Math.abs(ahead) <= room * 0.2) scrollBy({ top: ahead, behavior: 'smooth' });
+  };
+  addEventListener('scroll', () => {
+    const y = scrollY; if (y !== last) dir = Math.sign(y - last); last = y;
+    clearTimeout(idle); idle = setTimeout(settle, 160);
+  }, {passive: true});
 })();
 </script>
 <script src="js/nav.js"></script>
