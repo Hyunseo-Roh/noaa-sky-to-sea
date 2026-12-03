@@ -264,12 +264,10 @@
 @media (min-width: 1200px) {
   .dsc { --screen: calc(100vh - var(--l-chapter-bar-height));
     min-height: calc(var(--screen) + 1px);              /* + the 1 px each chapter overlaps the one above */
-    scroll-margin-top: calc(-1 * var(--s-4));            /* lands right under the bar, not 16 px below it */
-    scroll-snap-align: start; }
+    scroll-margin-top: calc(-1 * var(--s-4)); }          /* lands right under the bar, not 16 px below it */
   @supports (height: 100svh) { .dsc { --screen: calc(100svh - var(--l-chapter-bar-height)); } }
   .export .dsc { --screen: calc(900px - var(--l-chapter-bar-height)); }   /* the PDFs are laid out as a 1440 x 900 screen */
   .dsc-plate { align-self: end; }
-  html { scroll-snap-type: y proximity; }                /* a scroll that stops near a chapter settles on it */
 }
 /* short laptop screens (1366 x 768, 1280 x 720): a little less air above and under the title, so chapters 1 and 2
    still fit one screen */
