@@ -21,10 +21,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .t-meta { font: var(--f-meta); }
 .t-meta.b { font: var(--f-meta-b); }
 
-.office { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: var(--s-2); font: var(--f-meta); color: var(--c-ink-2); }
-.office b { flex: none; font-family: var(--font-mark); font-weight: 900; color: var(--c-ink); }
-.office i { flex: none; width: 1px; height: 13px; margin-top: 4px; background: currentColor; opacity: .55; }
-.office span { min-width: 0; }
+/* An office credit is one plain line of text, "NOAA National Ocean Service": the same face and weight throughout,
+   so it never reads as an office lockup. Lockups are only ever the package files. */
+.office { font: var(--f-meta); color: var(--c-ink-2); }
 
 .btn { display: flex; align-items: center; justify-content: center; gap: var(--s-2); height: 48px; padding: 0 var(--s-5); border-radius: var(--r-pill); font: var(--f-app-body-b); text-decoration: none; background: var(--c-brand); color: var(--c-ground); border: 1px solid var(--c-brand); }
 .btn.secondary { background: var(--c-ground); color: var(--c-brand); }

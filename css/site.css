@@ -51,12 +51,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn.on-photo-btn { background: var(--c-ground); color: var(--c-brand); border-color: var(--c-ground); }
 .btn svg, .icon { width: 20px; height: 20px; flex: none; }
 
-.office { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: var(--s-4); font: var(--f-meta); color: var(--c-ink-2); }
-.office b { flex: none; font-family: var(--font-mark); font-weight: 900; color: var(--c-ink); }
-.office i { flex: none; width: 1px; height: 14px; margin-top: 3px; background: currentColor; opacity: .55; }
-.office span { min-width: 0; }
+/* An office credit is one plain line of text, "NOAA National Ocean Service": the same face and weight throughout,
+   so it never reads as an office lockup. Lockups are only ever the package files. */
+.office { font: var(--f-meta); color: var(--c-ink-2); }
 .offices { display: grid; gap: var(--s-2); }
-.on-photo .office, .on-photo .office b { color: var(--c-ground); }
+.on-photo .office { color: var(--c-ground); }
 
 .site-head { position: relative; z-index: 20; color: var(--c-brand); background: var(--c-ground); border-bottom: 1px solid var(--c-rule); }
 .site-head .row { display: flex; align-items: center; height: var(--l-header-height); gap: var(--s-6); }

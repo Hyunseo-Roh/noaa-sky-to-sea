@@ -51,7 +51,7 @@
 .art-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* Header: the title wide on the left, the lead and offices on the right */
-.dsc .t-head, .dsc .t-lead, .dsc .chno .n, .dsc .office b { color: var(--fg); }
+.dsc .t-head, .dsc .t-lead, .dsc .chno .n { color: var(--fg); }
 .dsc .kicker.chno, .dsc .office { color: var(--fg2); }
 .dsc:not(.light) .chlink { background: var(--c-ground); color: var(--c-brand); border-color: var(--c-ground); }
 .dsc .ch-top { margin-bottom: var(--s-6); }
@@ -124,7 +124,6 @@
 .card .measures li { font: var(--f-body-b); font-size: 17px; color: var(--c-brand); }
 .card .measures + .t-body { margin-top: var(--s-4); }
 .card .office { margin-top: var(--s-4); color: var(--c-ink-2); }
-.card .office b { color: var(--c-ink); }
 .ww3 { display: grid; gap: var(--s-2); margin: var(--s-4) 0 0; padding-top: var(--s-4); border-top: 1px solid var(--c-rule); }
 .ww3 > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--s-4); }
 .ww3 dt { font: var(--f-meta-b); color: var(--c-ink-2); }
