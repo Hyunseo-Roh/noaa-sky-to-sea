@@ -19,7 +19,7 @@
 .dsc-6 .stage { aspect-ratio: 1600 / 720; }
 .dsc-3 .stage { aspect-ratio: 1600 / 880; }
 .dsc-1 .stage { aspect-ratio: 1600 / 890; }
-.dsc-2 .stage { aspect-ratio: 1600 / 850; }
+.dsc-2 .stage { aspect-ratio: 1600 / 900; }   /* the sea band runs 50 units deeper, so the warning and the watch each get a clear row */
 .dsc-7 { --g: var(--c-ink); }     /* Night horizon */
 .dsc-7 .inset .ph { aspect-ratio: 1 / 1; }
 .dsc-7 .inset img { object-position: 50% 60%; }
@@ -81,6 +81,21 @@
 .dsc-2 .inset .ph, .dsc-3 .inset .ph { aspect-ratio: 3 / 2; }
 .dsc-2 .inset img { object-position: 30% 40%; }
 .inset .cap { color: var(--fg2); }
+@media (min-width: 1200px) {
+  /* chapter 1: the photo and its caption stand 16 px above the jet stream's top line (69% down the drawing), so a
+     caption that wraps to another line grows upward, never into the lines */
+  .dsc-1 .inset { top: auto; bottom: calc(31% + var(--s-4)); }
+  /* and it keeps clear of the 35 km line above: a 3:2 crop, cut from the ground so the balloon stays whole */
+  .dsc-1 .inset .ph { aspect-ratio: 3 / 2; }
+  .dsc-1 .inset img { object-position: 60% 25%; }
+  /* chapters 3 and 7: the caption ends 16 px above the sea (47.8% down chapter 3's drawing, 66.7% down chapter 7's),
+     so on a laptop it no longer runs onto the water or across the sea line */
+  .dsc-3 .inset { top: auto; bottom: calc(52.2% + var(--s-4)); width: max(21%, 12rem); }   /* narrower, so the caption keeps clear of the lighthouse; never narrower than its credit line */
+  .dsc-7 .inset { top: auto; bottom: calc(33.3% + var(--s-4)); }
+}
+@media (min-width: 1200px) and (max-width: 1399px) { .dsc-1 .inset { left: 7%; width: 25%; } }
+@media (min-width: 1200px) and (max-width: 1365px) { .dsc-3 .inset { left: 2%; } }   /* clear of the altitude labels */
+@media (min-width: 1200px) and (max-width: 1279px) { .dsc-1 .inset { width: 22%; } }
 .dsc .cap .credit { white-space: normal; }   /* captions keep to their photo's (or card's) width */
 
 /* Callouts: a ring on the drawing, a leader, and a label that opens its card */
@@ -154,7 +169,7 @@
   .dsc .dsc-end { margin-top: calc(var(--s-6) - var(--s-8)); padding-bottom: var(--s-8); }   /* 32 px under the key list */
   .dsc-plate { margin-top: var(--s-5); display: flex; flex-direction: column; }
   .stage, .dsc-1 .stage { aspect-ratio: 820 / 1000; }
-  .dsc-2 .stage { aspect-ratio: 1040 / 1000; }
+  .dsc-2 .stage { aspect-ratio: 1040 / 1050; }
   .art-d { display: none; }
   .art-m { display: block; }
   .ax span { left: 4.5%; font-size: 12px; }
