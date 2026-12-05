@@ -680,8 +680,8 @@
   const tempOf = (r) => { const m = r && /^-?\d+°F/.exec(r.text); return m ? m[0] : null; };
   // A photo of the horizon where you are, when there is one: the demo spot, and Los Angeles.
   const LOCAL = [
-    { lat: DEMO.lat, lon: DEMO.lon, radius: 40, src: '../images/carysfort-lighthouse.jpg', alt: 'A calm sea with Carysfort Lighthouse on the horizon', cap: 'Your horizon from Key Largo, facing east. Photo: Nancy Diersing/NOAA' },
-    { lat: 34.05, lon: -118.25, radius: 60, src: '../images/local/los-angeles-horizon.jpg', alt: 'Two humpback whales surface in calm water off the rocky shore of San Miguel Island', cap: 'Near you: humpback whales off San Miguel Island, Channel Islands National Marine Sanctuary. Photo: Robert Schwemmer/NOAA' },
+    { lat: DEMO.lat, lon: DEMO.lon, radius: 40, src: '../images/carysfort-lighthouse.jpg', alt: 'A calm sea with Carysfort Lighthouse on the horizon', cap: 'Your horizon from Key Largo, facing east. Photo:\u00a0Nancy\u00a0Diersing/NOAA' },
+    { lat: 34.05, lon: -118.25, radius: 60, src: '../images/local/los-angeles-horizon.jpg', alt: 'Two humpback whales surface in calm water off the rocky shore of San Miguel Island', cap: 'Near you: humpback whales off San Miguel Island, Channel Islands National Marine Sanctuary. Photo:\u00a0Robert\u00a0Schwemmer/NOAA' },
   ];
   const nbPhoto = $('#nb-photo');
   function showLocalPhoto(v) {
@@ -796,7 +796,7 @@
       sheetBody.querySelector('[data-kind]').textContent = `${capital(dw)} at ${clock(pl.at, S.tz, true)}`;
       sheetBody.querySelector('[data-distance]').textContent = `Toward the ${G.dir8(pl.bearing)}, ${Math.round(pl.bearing)}°`;
       sheetBody.querySelector('[data-reading]').textContent = `${Math.floor(mins / 60)} h ${mins % 60} min of daylight ${dw === 'today' || dw === 'tomorrow' ? dw : `on ${dw}`}`;
-      sheetBody.querySelector('[data-office]').textContent = 'Global Monitoring Laboratory';
+      sheetBody.querySelector('[data-office]').textContent = 'NOAA Global Monitoring Laboratory';
       const a = sheetBody.querySelector('[data-link]');
       a.href = 'https://gml.noaa.gov/grad/solcalc/';
       a.textContent = "Open NOAA's solar calculator";
@@ -827,7 +827,7 @@
           () => { if (sheetIs(id)) r.textContent = "The forecast didn't load. Try again in a moment."; },
         );
       } else r.remove();
-      sheetBody.querySelector('[data-office]').textContent = pl.office || 'NOAA';
+      sheetBody.querySelector('[data-office]').textContent = pl.office ? 'NOAA ' + pl.office : 'NOAA';
       const a = sheetBody.querySelector('[data-link]');
       if (pl.link) { a.href = pl.link; a.textContent = pl.linkText; } else a.remove();
     }
