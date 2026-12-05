@@ -90,7 +90,7 @@
   .dsc-1 .inset img { object-position: 60% 25%; }
   /* chapters 3 and 7: the caption ends 16 px above the sea (47.8% down chapter 3's drawing, 66.7% down chapter 7's),
      so on a laptop it no longer runs onto the water or across the sea line */
-  .dsc-3 .inset { top: auto; bottom: calc(52.2% + var(--s-4)); }
+  .dsc-3 .inset { top: auto; bottom: calc(52.2% + var(--s-4)); width: 21%; }   /* narrower, so the caption keeps clear of the lighthouse */
   .dsc-7 .inset { top: auto; bottom: calc(33.3% + var(--s-4)); }
 }
 @media (min-width: 1200px) and (max-width: 1399px) { .dsc-1 .inset { left: 7%; width: 25%; } }   /* clear of the altitude labels */
